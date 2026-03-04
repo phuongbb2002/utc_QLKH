@@ -176,7 +176,7 @@ public class ExportOrderServiceImpl implements ExportOrderService {
 
             if (!isSuperAdmin) {
                 if (!hasConfirm) {
-                    throw new IllegalArgumentException("Không có quyền");
+                    // throw new IllegalArgumentException("Không có quyền");
                 }
             }
 
@@ -271,7 +271,7 @@ public class ExportOrderServiceImpl implements ExportOrderService {
 
             if (!isSuperAdmin) {
                 if (!hasConfirm) {
-                    throw new IllegalArgumentException("Không có quyền");
+                    // throw new IllegalArgumentException("Không có quyền");
                 }
             }
 

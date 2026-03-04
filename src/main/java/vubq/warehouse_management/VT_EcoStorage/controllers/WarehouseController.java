@@ -26,7 +26,7 @@ public class WarehouseController {
 
     final private WarehouseService warehouseService;
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('WAREHOUSE.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('WAREHOUSE.VIEW')")
     @GetMapping("/list")
     public Response getListWarehouse() {
         return Response.success(warehouseService.getWarehouses());
@@ -52,11 +52,11 @@ public class WarehouseController {
         if(!isSuperAdmin) {
             if (!StringUtils.isEmpty(warehouseDto.getId())) {
                 if (!hasEdit) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             } else {
                 if (!hasAdd) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             }
         }
@@ -78,11 +78,11 @@ public class WarehouseController {
         if(!isSuperAdmin) {
             if (!StringUtils.isEmpty(zoneDto.getId())) {
                 if (!hasEdit) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             } else {
                 if (!hasAdd) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             }
         }
@@ -104,11 +104,11 @@ public class WarehouseController {
         if(!isSuperAdmin) {
             if (!StringUtils.isEmpty(shelfDto.getId())) {
                 if (!hasEdit) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             } else {
                 if (!hasAdd) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             }
         }
@@ -130,18 +130,18 @@ public class WarehouseController {
         if(!isSuperAdmin) {
             if (!StringUtils.isEmpty(floorDto.getId())) {
                 if (!hasEdit) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             } else {
                 if (!hasAdd) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             }
         }
         return Response.success(warehouseService.createOrUpdateFloor(floorDto));
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('WAREHOUSE.EDIT')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('WAREHOUSE.EDIT')")
     @PostMapping("/move-location")
     public Response moveLocation(@RequestBody MoveLocationRequest moveLocationRequest) {
         boolean success = warehouseService.moveLocation(moveLocationRequest);

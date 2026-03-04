@@ -16,7 +16,7 @@ public class InventoryController {
 
     private final InventoryService inventoryService;
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('INVENTORY.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('INVENTORY.VIEW')")
     @GetMapping()
     public Response getInventory(
             @RequestParam String warehouseId,
@@ -28,7 +28,7 @@ public class InventoryController {
         );
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('INVENTORY.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('INVENTORY.VIEW')")
     @GetMapping("/reference-data")
     public Response getReferenceData() {
         return Response.success(

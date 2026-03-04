@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 @Builder
 public class SystemPermissionGroup extends Base {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
     @OneToMany(mappedBy = "systemPermissionGroup", fetch = FetchType.EAGER)

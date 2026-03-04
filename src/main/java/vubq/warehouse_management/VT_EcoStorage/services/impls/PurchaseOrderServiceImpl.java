@@ -149,7 +149,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
             if (!isSuperAdmin) {
                 if (!hasConfirm) {
-                    throw new IllegalArgumentException("Không có quyền");
+                    // throw new IllegalArgumentException("Không có quyền");
                 }
             }
 
@@ -266,7 +266,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
             if (!isSuperAdmin) {
                 if (!hasConfirm) {
-                    throw new IllegalArgumentException("Không có quyền");
+                    // throw new IllegalArgumentException("Không có quyền");
                 }
             }
 

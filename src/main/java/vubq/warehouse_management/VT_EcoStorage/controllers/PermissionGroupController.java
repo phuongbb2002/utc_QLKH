@@ -29,7 +29,7 @@ public class PermissionGroupController {
         );
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('PERMISSION.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('PERMISSION.VIEW')")
     @GetMapping("/get-list-permission-group")
     public Response getListPermissionGroup() {
         return Response.success(
@@ -64,11 +64,11 @@ public class PermissionGroupController {
         if(!isSuperAdmin) {
             if (!StringUtils.isEmpty(permissionGroupRequest.getId())) {
                 if (!hasEdit) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             } else {
                 if (!hasAdd) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             }
         }

@@ -15,7 +15,7 @@ import lombok.experimental.FieldNameConstants;
 public class Warehouse extends Base {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
     private String address;

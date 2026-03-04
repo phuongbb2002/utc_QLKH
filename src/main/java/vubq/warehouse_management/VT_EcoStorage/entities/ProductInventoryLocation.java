@@ -14,7 +14,7 @@ import lombok.experimental.FieldNameConstants;
 @Builder
 public class ProductInventoryLocation extends Base {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
     @Enumerated(EnumType.STRING)

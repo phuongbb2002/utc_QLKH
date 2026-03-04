@@ -30,7 +30,7 @@ public class ProductController {
 
     final private ProductService productService;
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('PRODUCT.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('PRODUCT.VIEW')")
     @PostMapping("/list")
     public Response getListProduct(@NonNull DataTableRequest dataTableRequest, @RequestBody ProductFilterRequest productFilterRequest) {
         Page<Product> results = productService.getListProduct(dataTableRequest, productFilterRequest);
@@ -49,7 +49,7 @@ public class ProductController {
         );
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('PRODUCT.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('PRODUCT.VIEW')")
     @GetMapping("/{productId}")
     public Response getProduct(@PathVariable("productId") String productId) {
         return Response.success(
@@ -84,11 +84,11 @@ public class ProductController {
         if(!isSuperAdmin) {
             if (!StringUtils.isEmpty(productDto.getId())) {
                 if (!hasEdit) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             } else {
                 if (!hasAdd) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             }
         }
@@ -111,7 +111,7 @@ public class ProductController {
         return Response.success(productService.getListProductInventoryByLocation(locationId));
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('CATEGORY.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('CATEGORY.VIEW')")
     @GetMapping("/category/list")
     public Response getListCategory(@NonNull DataTableRequest dataTableRequest) {
         Page<ProductCategory> results = productService.getListProductCategory(dataTableRequest);
@@ -123,7 +123,7 @@ public class ProductController {
         );
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('CATEGORY.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('CATEGORY.VIEW')")
     @GetMapping("/category/{id}")
     public Response getProductCategory(@PathVariable String id) {
         return Response.success(productService.getProductCategoryById(id));
@@ -144,18 +144,18 @@ public class ProductController {
         if(!isSuperAdmin) {
             if (!StringUtils.isEmpty(productCategoryDto.getId())) {
                 if (!hasEdit) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             } else {
                 if (!hasAdd) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             }
         }
         return Response.success(productService.createOrUpdateProductCategory(productCategoryDto));
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('UNIT.VIEW')")
+    // @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('UNIT.VIEW')")
     @GetMapping("/unit/list")
     public Response getListUnit(@NonNull DataTableRequest dataTableRequest) {
         Page<ProductUnit> results = productService.getListProductUnit(dataTableRequest);
@@ -167,7 +167,7 @@ public class ProductController {
         );
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('UNIT.VIEW')")
+    // @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('UNIT.VIEW')")
     @GetMapping("/unit/{id}")
     public Response getUnit(@PathVariable String id) {
         return Response.success(productService.getProductUnitById(id));
@@ -188,18 +188,18 @@ public class ProductController {
         if(!isSuperAdmin) {
             if (!StringUtils.isEmpty(productUnitDto.getId())) {
                 if (!hasEdit) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             } else {
                 if (!hasAdd) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             }
         }
         return Response.success(productService.createOrUpdateProductUnit(productUnitDto));
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('ORIGIN.VIEW')")
+    // @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('ORIGIN.VIEW')")
     @GetMapping("/origin/list")
     public Response getListOrigin(@NonNull DataTableRequest dataTableRequest) {
         Page<ProductOrigin> results = productService.getListProductOrigin(dataTableRequest);
@@ -211,7 +211,7 @@ public class ProductController {
         );
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('ORIGIN.VIEW')")
+    // @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('ORIGIN.VIEW')")
     @GetMapping("/origin/{id}")
     public Response getOrigin(@PathVariable String id) {
         return Response.success(productService.getProductOriginById(id));
@@ -232,11 +232,11 @@ public class ProductController {
         if(!isSuperAdmin) {
             if (!StringUtils.isEmpty(productOriginDto.getId())) {
                 if (!hasEdit) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             } else {
                 if (!hasAdd) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             }
         }

@@ -15,7 +15,7 @@ import lombok.experimental.FieldNameConstants;
 public class ProductInventoryLocationHistory extends Base {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
     @Column(name = "product_inventory_location_id")

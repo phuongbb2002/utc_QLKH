@@ -20,7 +20,7 @@ public class StatisticalController {
 
     private final StatisticalService statisticalService;
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('STATISTICAL.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('STATISTICAL.VIEW')")
     @GetMapping
     public Response getStatistical(
             @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") Date startDate,

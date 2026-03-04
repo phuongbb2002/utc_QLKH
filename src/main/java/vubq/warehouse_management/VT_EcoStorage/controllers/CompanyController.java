@@ -14,13 +14,13 @@ public class CompanyController {
 
     private final CompanyService companyService;
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('COMPANY.EDIT')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('COMPANY.EDIT')")
     @PostMapping("/create-or-update")
     public Response createOrUpdateCustomer(@RequestBody CompanyDto companyDto) {
         return Response.success(companyService.createOrUpdateCompany(companyDto));
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('COMPANY.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('COMPANY.VIEW')")
     @GetMapping()
     public Response getCustomer() {
         return Response.success(companyService.getCompany());

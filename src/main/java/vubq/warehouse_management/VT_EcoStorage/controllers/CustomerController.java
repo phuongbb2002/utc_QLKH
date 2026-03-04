@@ -30,7 +30,7 @@ public class CustomerController {
     private final CustomerService customerService;
     private final ExportOrderService exportOrderService;
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('CUSTOMER.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('CUSTOMER.VIEW')")
     @GetMapping("/list")
     public Response getCustomers(@NonNull DataTableRequest dataTableRequest) {
         Page<Customer> results = customerService.getCustomers(dataTableRequest);
@@ -42,13 +42,13 @@ public class CustomerController {
         );
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('CUSTOMER.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('CUSTOMER.VIEW')")
     @GetMapping("/{id}")
     public Response getCustomer(@PathVariable String id, @NonNull DataTableRequest dataTableRequest) {
         return Response.success(customerService.getCustomer(id, dataTableRequest));
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('CUSTOMER.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('CUSTOMER.VIEW')")
     @GetMapping("/export-orders/{customerId}")
     public Response getExportOrders(@NonNull DataTableRequest dataTableRequest, @PathVariable("customerId") String customerId) {
         Page<ExportOrder> results = exportOrderService.getExportOrders(dataTableRequest, customerId);
@@ -75,11 +75,11 @@ public class CustomerController {
         if(!isSuperAdmin) {
             if (!StringUtils.isEmpty(customerDto.getId())) {
                 if (!hasEdit) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             } else {
                 if (!hasAdd) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             }
         }

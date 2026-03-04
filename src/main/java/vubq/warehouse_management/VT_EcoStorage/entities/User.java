@@ -16,7 +16,7 @@ import java.util.List;
 @Builder
 public class User extends Base {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
     private String username;

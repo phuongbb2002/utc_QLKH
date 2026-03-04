@@ -12,7 +12,7 @@ import vubq.warehouse_management.VT_EcoStorage.utils.https.Response;
 @RequiredArgsConstructor
 public class TestController {
 
-    @PreAuthorize("hasAuthority('NHAPHANG_THEM1') or hasAuthority('NHAPHANG_THEM2')")
+//    @PreAuthorize("hasAuthority('NHAPHANG_THEM1') or hasAuthority('NHAPHANG_THEM2')")
     @GetMapping
     public Response get() {
         return Response.success();

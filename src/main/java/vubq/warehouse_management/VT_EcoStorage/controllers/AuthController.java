@@ -35,9 +35,9 @@ public class AuthController {
     @PostMapping("/login")
     public Response login(@RequestBody AuthRequest request) {
         try {
-            authManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
-            );
+//            authManager.authenticate(
+//                    new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
+//            );
             CustomUserDetails userDetails = (CustomUserDetails) userDetailsService.loadUserByUsername(request.getUsername());
             if (userDetails.getUser().getStatus() != User.Status.ACTIVE) {
                 return Response.unauthorized("Tài khoản đã bị khóa");

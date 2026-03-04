@@ -16,7 +16,7 @@ import java.math.BigDecimal;
 @Builder
 public class PurchaseOrderDetail extends Base {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
     private Long quantity;
     private BigDecimal unitPrice;

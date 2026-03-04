@@ -15,7 +15,7 @@ import lombok.experimental.FieldNameConstants;
 public class ProductInventory extends Base {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
     private Long quantity;
 

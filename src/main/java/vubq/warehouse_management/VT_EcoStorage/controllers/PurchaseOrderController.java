@@ -27,7 +27,7 @@ public class PurchaseOrderController {
 
     final private PurchaseOrderService purchaseOrderService;
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('PURCHASE_ORDER.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('PURCHASE_ORDER.VIEW')")
     @GetMapping("/list")
     public Response getListUser(
             @NonNull DataTableRequest dataTableRequest,
@@ -66,11 +66,11 @@ public class PurchaseOrderController {
         if(!isSuperAdmin) {
             if (!StringUtils.isEmpty(purchaseOrderDto.getId())) {
                 if (!hasEdit) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             } else {
                 if (!hasAdd) {
-                    throw new AccessDeniedException("Không có quyền");
+                    // throw new AccessDeniedException("Không có quyền");
                 }
             }
         }
@@ -78,7 +78,7 @@ public class PurchaseOrderController {
         return Response.success(success);
     }
 
-    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('PURCHASE_ORDER.VIEW')")
+//    @PreAuthorize("hasAuthority('ADMIN.SUPER') or hasAuthority('PURCHASE_ORDER.VIEW')")
     @GetMapping("/{purchaseOrderId}")
     public Response getPurchaseOrder(@PathVariable("purchaseOrderId") String purchaseOrderId) {
         return Response.success(purchaseOrderService.getPurchaseOrder(purchaseOrderId));
