@@ -1,0 +1,245 @@
+CREATE TABLE tb_companies (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    phone_number VARCHAR2(100),
+    email VARCHAR2(100),
+    fax VARCHAR2(100),
+    address VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100)
+);
+
+CREATE TABLE tb_export_order_details (
+    id VARCHAR2(255) PRIMARY KEY,
+    name VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100),
+    export_order_id VARCHAR2(255) NOT NULL
+);
+
+CREATE TABLE tb_export_orders (
+    id VARCHAR2(255) PRIMARY KEY,
+    name VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100)
+);
+
+CREATE TABLE tb_floors (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    shelf_id VARCHAR2(100) NOT NULL,
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100),
+    type VARCHAR2(100)
+);
+
+CREATE TABLE tb_product_categories (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100)
+);
+
+CREATE TABLE tb_product_inventories (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100),
+    quantity NUMBER(19),
+    product_id VARCHAR2(100) NOT NULL,
+    purchase_order_id VARCHAR2(100) NOT NULL
+);
+
+CREATE TABLE tb_product_inventory_locations (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100),
+    product_inventory_id VARCHAR2(100) NOT NULL,
+    location_id VARCHAR2(100) NOT NULL
+);
+
+CREATE TABLE tb_product_origins (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100)
+);
+
+CREATE TABLE tb_product_units (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100)
+);
+
+CREATE TABLE tb_products (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    product_category_id VARCHAR2(100) NOT NULL,
+    product_origin_id VARCHAR2(100) NOT NULL,
+    product_unit_id VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100)
+);
+
+CREATE TABLE tb_purchase_order_details (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100),
+    purchase_order_id VARCHAR2(100) NOT NULL
+);
+
+CREATE TABLE tb_purchase_orders (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100),
+    supplier_id VARCHAR2(100) NOT NULL
+);
+
+CREATE TABLE tb_shelfs (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    zone_id VARCHAR2(100) NOT NULL,
+    type VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100)
+);
+
+CREATE TABLE tb_suppliers (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    phone_number VARCHAR2(100),
+    email VARCHAR2(100),
+    fax VARCHAR2(100),
+    address VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100)
+);
+
+CREATE TABLE tb_system_modules (
+    id VARCHAR2(255) PRIMARY KEY,
+    name VARCHAR2(255),
+    status VARCHAR2(255)
+);
+
+CREATE TABLE tb_system_permissions (
+    id VARCHAR2(255) PRIMARY KEY,
+    action VARCHAR2(255),
+    system_module_id VARCHAR2(255),
+    status VARCHAR2(255)
+);
+
+CREATE TABLE tb_system_permission_groups (
+    id VARCHAR2(255) PRIMARY KEY,
+    name VARCHAR2(255),
+    status VARCHAR2(255),
+    creator VARCHAR2(255),
+    created_at TIMESTAMP,
+    updater VARCHAR2(255),
+    updated_at TIMESTAMP
+);
+
+CREATE TABLE tb_system_permission_group_details (
+    system_permission_group_id VARCHAR2(255),
+    system_permission_id VARCHAR2(255),
+    PRIMARY KEY (system_permission_group_id, system_permission_id)
+);
+
+CREATE TABLE tb_users (
+    id VARCHAR2(255) PRIMARY KEY,
+    username VARCHAR2(255),
+    password VARCHAR2(255),
+    email VARCHAR2(255),
+    creator VARCHAR2(255),
+    created_at TIMESTAMP,
+    updater VARCHAR2(255),
+    updated_at TIMESTAMP,
+    status VARCHAR2(255),
+    first_name VARCHAR2(255),
+    last_name VARCHAR2(255),
+    note VARCHAR2(255),
+    phone_number VARCHAR2(255)
+);
+
+CREATE TABLE tb_user_permission_groups (
+    system_permission_group_id VARCHAR2(255),
+    user_id VARCHAR2(255),
+    PRIMARY KEY (system_permission_group_id, user_id)
+);
+
+CREATE TABLE tb_user_permissions (
+    system_permission_id VARCHAR2(255),
+    user_id VARCHAR2(255),
+    PRIMARY KEY (system_permission_id, user_id)
+);
+
+CREATE TABLE tb_warehouses (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    phone_number VARCHAR2(100),
+    email VARCHAR2(100),
+    fax VARCHAR2(100),
+    address VARCHAR2(100),
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100),
+    company_id VARCHAR2(100) NOT NULL
+);
+
+CREATE TABLE tb_zones (
+    id VARCHAR2(100) PRIMARY KEY,
+    name VARCHAR2(100),
+    warehouse_id VARCHAR2(100) NOT NULL,
+    creator VARCHAR2(100),
+    created_at TIMESTAMP,
+    updater VARCHAR2(100),
+    updated_at TIMESTAMP,
+    status VARCHAR2(100)
+);
